@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <Properties>
+    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color blue="f9" green="f7" red="f3" type="rgb"/>
+    </Property>
+  </Properties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
+                      <Component id="jLabel9" min="-2" pref="301" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="103" alignment="1" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <EmptySpace min="-2" pref="53" max="-2" attributes="0"/>
+                              <Component id="jTextField1" min="-2" pref="1313" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
+                              <Component id="jButton2" min="-2" pref="99" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
+                              <Component id="jScrollPane1" min="-2" pref="1476" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                      <Group type="102" alignment="1" attributes="0">
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btn_create" min="-2" pref="168" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+              </Group>
+              <EmptySpace pref="152" max="32767" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
+              <Component id="jLabel9" min="-2" pref="56" max="-2" attributes="0"/>
+              <EmptySpace pref="44" max="32767" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="jTextField1" alignment="3" min="-2" pref="49" max="-2" attributes="0"/>
+                  <Component id="jButton2" alignment="3" max="32767" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="41" max="-2" attributes="0"/>
+              <Component id="jScrollPane1" min="-2" pref="630" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="78" max="-2" attributes="0"/>
+              <Component id="btn_create" min="-2" pref="50" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="115" max="-2" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="jLabel9">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe Print" size="30" style="1"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="6b" green="59" red="39" type="rgb"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="My Orders"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="jTextField1">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe Print" size="14" style="0"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value=" Search orders"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextField1ActionPerformed"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="jTable1">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="f9" green="f7" red="f3" type="rgb"/>
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe Print" size="16" style="0"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="5e" green="4f" red="39" type="rgb"/>
+            </Property>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+              <Table columnCount="6" rowCount="5">
+                <Column editable="false" title="Order #" type="java.lang.String">
+                  <Data value="LT-2026-0015"/>
+                  <Data value="LT-2026-0016"/>
+                  <Data value="LT-2026-0017"/>
+                  <Data value="LT-2026-0018"/>
+                  <Data value="LT-2026-0019"/>
+                </Column>
+                <Column editable="false" title="Date" type="java.lang.String">
+                  <Data value="Sep 14, 2026"/>
+                  <Data value="Sep. 12, 2026"/>
+                  <Data value="Sep. 10, 2026"/>
+                  <Data value="Sep. 9, 2026"/>
+                  <Data value="Sep. 8, 2026"/>
+                </Column>
+                <Column editable="false" title="Service" type="java.lang.String">
+                  <Data value=" Wash Dry and Fold"/>
+                  <Data value="Wash Dry and Press"/>
+                  <Data value="Dry Cleaning"/>
+                  <Data value="Wash Dry and Press"/>
+                  <Data value="Comforter"/>
+                </Column>
+                <Column editable="false" title="Items" type="java.lang.Integer">
+                  <Data value="5"/>
+                  <Data value="3"/>
+                  <Data value="7"/>
+                  <Data value="4"/>
+                  <Data value="6"/>
+                </Column>
+                <Column editable="false" title="Status" type="java.lang.String">
+                  <Data value="Washing"/>
+                  <Data value="Drying"/>
+                  <Data value="Ready For Pickup"/>
+                  <Data value="Folding"/>
+                  <Data value="Completed"/>
+                </Column>
+                <Column editable="true" title="Action" type="java.lang.Object">
+                  <Data value="View"/>
+                  <Data value="View"/>
+                  <Data value="View"/>
+                  <Data value="View"/>
+                  <Data value="null"/>
+                </Column>
+              </Table>
+            </Property>
+            <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor" postCode="jTable1.setRowHeight(65);&#xa;jTable1.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);&#xa;jTable1.setColumnSelectionAllowed(true);&#xa;jTable1.getTableHeader().setFont(&#xa;    new java.awt.Font(&quot;Segoe Print&quot;, 1, 16)&#xa;);&#xa;&#xa;jTable1.getTableHeader().setPreferredSize(&#xa;    new java.awt.Dimension(0, 55)&#xa;);&#xa;jTable1.getTableHeader().setReorderingAllowed(false);&#xa;&#xa;jTable1.setPreferredScrollableViewportSize(&#xa;    new java.awt.Dimension(1450, 650)&#xa;);&#xa;&#xa;jScrollPane1.setPreferredSize(&#xa;    new java.awt.Dimension(1450, 650)&#xa;);&#xa;&#xa;jScrollPane1.setViewportView(jTable1);&#xa;&#xa;&#xa;javax.swing.table.DefaultTableCellRenderer headerRenderer =&#xa;    new javax.swing.table.DefaultTableCellRenderer();&#xa;&#xa;headerRenderer.setHorizontalAlignment(javax.swing.JLabel.CENTER);&#xa;headerRenderer.setVerticalAlignment(javax.swing.JLabel.CENTER);&#xa;headerRenderer.setFont(new java.awt.Font(&quot;Segoe Print&quot;, java.awt.Font.BOLD, 16));&#xa;headerRenderer.setBackground(new java.awt.Color(220, 234, 242));&#xa;headerRenderer.setForeground(new java.awt.Color(57, 71, 79));&#xa;&#xa;for (int i = 0; i &lt; jTable1.getColumnCount(); i++) {&#xa;    jTable1.getColumnModel().getColumn(i)&#xa;        .setHeaderRenderer(headerRenderer);&#xa;}&#xa;&#xa;&#xa;javax.swing.table.DefaultTableCellRenderer leftRenderer =&#xa;    new javax.swing.table.DefaultTableCellRenderer();&#xa;&#xa;leftRenderer.setHorizontalAlignment(javax.swing.JLabel.LEFT);&#xa;&#xa;jTable1.getColumnModel().getColumn(3)&#xa;    .setCellRenderer(leftRenderer);&#xa;&#xa;&#xa;String[] statusOptions = {&#xa;    &quot;Received&quot;,&#xa;    &quot;Washing&quot;,&#xa;    &quot;Drying&quot;,&#xa;    &quot;Folding&quot;,&#xa;    &quot;Ready For Pickup&quot;,&#xa;    &quot;Cancelled&quot;,&#xa;    &quot;Completed&quot;&#xa;};&#xa;&#xa;javax.swing.JComboBox&lt;String&gt; statusCombo =&#xa;    new javax.swing.JComboBox&lt;&gt;(statusOptions);&#xa;&#xa;statusCombo.setBackground(new java.awt.Color(255, 255, 255));&#xa;statusCombo.setForeground(new java.awt.Color(57, 71, 79));&#xa;&#xa;jTable1.getColumnModel().getColumn(4).setCellEditor(&#xa;    new javax.swing.DefaultCellEditor(statusCombo)&#xa;);&#xa;&#xa;&#xa;final java.util.Map&lt;String, java.awt.Color&gt; statusColors =&#xa;    new java.util.HashMap&lt;&gt;();&#xa;&#xa;statusColors.put(&quot;Received&quot;, new java.awt.Color(220, 234, 242));&#xa;statusColors.put(&quot;Washing&quot;, new java.awt.Color(210, 231, 240));&#xa;statusColors.put(&quot;Drying&quot;, new java.awt.Color(247, 235, 211));&#xa;statusColors.put(&quot;Folding&quot;, new java.awt.Color(232, 225, 243));&#xa;statusColors.put(&quot;Ready For Pickup&quot;, new java.awt.Color(215, 237, 224));&#xa;statusColors.put(&quot;Cancelled&quot;, new java.awt.Color(245, 220, 222));&#xa;statusColors.put(&quot;Completed&quot;, new java.awt.Color(215, 237, 224));&#xa;&#xa;&#xa;jTable1.getColumnModel().getColumn(4).setCellRenderer(&#xa;    new javax.swing.table.DefaultTableCellRenderer() {&#xa;&#xa;        @Override&#xa;        public java.awt.Component getTableCellRendererComponent(&#xa;            javax.swing.JTable table,&#xa;            Object value,&#xa;            boolean isSelected,&#xa;            boolean hasFocus,&#xa;            int row,&#xa;            int column&#xa;        ) {&#xa;            java.awt.Component component =&#xa;                super.getTableCellRendererComponent(&#xa;                    table, value, isSelected, hasFocus, row, column&#xa;                );&#xa;&#xa;            String status = value == null ? &quot;&quot; : value.toString();&#xa;&#xa;            setHorizontalAlignment(javax.swing.JLabel.CENTER);&#xa;&#xa;&#xa;            if (isSelected) {&#xa;                setBackground(table.getSelectionBackground());&#xa;                setForeground(table.getSelectionForeground());&#xa;            } else {&#xa;                setBackground(&#xa;                    statusColors.getOrDefault(&#xa;                        status, new java.awt.Color(243, 247, 249)&#xa;                    )&#xa;                );&#xa;                setForeground(new java.awt.Color(57, 71, 79));&#xa;            }&#xa;&#xa;            return component;&#xa;        }&#xa;    }&#xa;);&#xa;&#xa;statusCombo.setRenderer(&#xa;    new javax.swing.DefaultListCellRenderer() {&#xa;&#xa;        @Override&#xa;        public java.awt.Component getListCellRendererComponent(&#xa;            javax.swing.JList&lt;?&gt; list,&#xa;            Object value,&#xa;            int index,&#xa;            boolean isSelected,&#xa;            boolean cellHasFocus&#xa;        ) {&#xa;            java.awt.Component component =&#xa;                super.getListCellRendererComponent(&#xa;                    list, value, index, isSelected, cellHasFocus&#xa;                );&#xa;&#xa;            String status = value == null ? &quot;&quot; : value.toString();&#xa;&#xa;            setHorizontalAlignment(javax.swing.JLabel.CENTER);&#xa;            setFont(new java.awt.Font(&quot;Segoe Print&quot;, java.awt.Font.BOLD, 16));&#xa;&#xa;            if (!isSelected) {&#xa;                setBackground(&#xa;                    statusColors.getOrDefault(&#xa;                        status, new java.awt.Color(255, 255, 255)&#xa;                    )&#xa;                );&#xa;                setForeground(new java.awt.Color(57, 71, 79));&#xa;            }&#xa;&#xa;            return component;&#xa;        }&#xa;    }&#xa;);&#xa;&#xa;javax.swing.table.TableCellRenderer updateRenderer =&#xa;    new javax.swing.table.TableCellRenderer() {&#xa;&#xa;        @Override&#xa;        public java.awt.Component getTableCellRendererComponent(&#xa;            javax.swing.JTable table,&#xa;            Object value,&#xa;            boolean selected,&#xa;            boolean focus,&#xa;            int row,&#xa;            int column&#xa;        ) {&#xa;            javax.swing.JButton button = new javax.swing.JButton(&quot;View&quot;);&#xa;&#xa;            button.setForeground(new java.awt.Color(71, 108, 128));&#xa;            button.setBackground(new java.awt.Color(194, 217, 226));&#xa;            button.setSize(100, 50);&#xa;            button.setFont(new java.awt.Font(&quot;Segoe Print&quot;, java.awt.Font.PLAIN, 16));&#xa;            button.setBorderPainted(false);&#xa;            button.setFocusPainted(false);&#xa;            button.setContentAreaFilled(true);&#xa;            button.setOpaque(true);&#xa;&#xa;            return button;&#xa;        }&#xa;    };&#xa;&#xa;jTable1.getColumnModel().getColumn(5)&#xa;    .setCellRenderer(updateRenderer);&#xa;&#xa;jTable1.getColumnModel().getColumn(5).setCellEditor(&#xa;    new javax.swing.DefaultCellEditor(new javax.swing.JCheckBox()) {&#xa;&#xa;        private final javax.swing.JButton button =&#xa;            new javax.swing.JButton(&quot;View&quot;);&#xa;&#xa;        {&#xa;            button.setForeground(new java.awt.Color(71, 108, 128));&#xa;            button.setBackground(new java.awt.Color(210, 231, 240));&#xa;            button.setBorderPainted(false);&#xa;            button.setFocusPainted(false);&#xa;            button.setOpaque(true);&#xa;            button.setCursor(new java.awt.Cursor(&#xa;                java.awt.Cursor.HAND_CURSOR&#xa;            ));&#xa;&#xa;           button.addActionListener(e -&gt; {&#xa;            fireEditingStopped();&#xa;            new ViewPlacedOrder(mainframe).setVisible(true);&#xa;        });&#xa;        }&#xa;&#xa;        @Override&#xa;        public java.awt.Component getTableCellEditorComponent(&#xa;            javax.swing.JTable table,&#xa;            Object value,&#xa;            boolean selected,&#xa;            int row,&#xa;            int column&#xa;        ) {&#xa;            return button;&#xa;        }&#xa;&#xa;        @Override&#xa;        public Object getCellEditorValue() {&#xa;            return &quot;View&quot;;&#xa;        }&#xa;    }&#xa;);">
+              <TableColumnModel selectionModel="2">
+                <Column maxWidth="-1" minWidth="-1" prefWidth="240" resizable="false">
+                  <Title/>
+                  <Editor/>
+                  <Renderer/>
+                </Column>
+                <Column maxWidth="-1" minWidth="-1" prefWidth="260" resizable="false">
+                  <Title/>
+                  <Editor/>
+                  <Renderer/>
+                </Column>
+                <Column maxWidth="-1" minWidth="-1" prefWidth="300" resizable="false">
+                  <Title/>
+                  <Editor/>
+                  <Renderer/>
+                </Column>
+                <Column maxWidth="-1" minWidth="-1" prefWidth="120" resizable="false">
+                  <Title/>
+                  <Editor/>
+                  <Renderer/>
+                </Column>
+                <Column maxWidth="-1" minWidth="-1" prefWidth="330" resizable="false">
+                  <Title/>
+                  <Editor/>
+                  <Renderer/>
+                </Column>
+                <Column maxWidth="-1" minWidth="-1" prefWidth="200" resizable="false">
+                  <Title/>
+                  <Editor/>
+                  <Renderer/>
+                </Column>
+              </TableColumnModel>
+            </Property>
+            <Property name="columnSelectionAllowed" type="boolean" value="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[1450, 650]"/>
+            </Property>
+            <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
+              <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
+            </Property>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JButton" name="jButton2">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="a5" green="99" red="78" type="rgb"/>
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe Print" size="18" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Search"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btn_create">
+      <Properties>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="a5" green="99" red="78" type="rgb"/>
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe Print" size="16" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="+ Create Order"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_createActionPerformed"/>
+      </Events>
+    </Component>
+  </SubComponents>
+</Form>
