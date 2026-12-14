@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaundryTrack</title>
+<link rel="stylesheet" href="style.css"></head>
+<body data-panel="home">
+<div id="site">
+<div class="strip"><span>&#10003; Track your order online</span><span>&#10003; Pay in cash at the shop</span><span>&#10003; Careful, hygienic cleaning</span></div>
+<header class="top"><a class="logo" href="#home"><svg width="30" height="30"><use href="#i-wash"/></svg> LaundryTrack</a>
+<button class="burger ghost" aria-label="Menu" onclick="document.body.classList.toggle('menu')">&#9776;</button>
+<nav id="nav"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+<div class="auth"><button class="ghost" onclick="login.showModal()">Log in</button><button onclick="register.showModal()">Register</button></div></header>
+<main>
+<section id="home" class="hero"><div class="copy"><h1>Clean clothes,<br><span>fresh life!</span></h1>
+<p>Place your laundry order online, follow its status, and pay in cash at the shop.</p>
+<ul class="chips"><li><svg><use href="#i-clock"/></svg>Order any time</li><li><svg><use href="#i-drop"/></svg>Clean and hygienic</li><li><svg><use href="#i-track"/></svg>Live status</li><li><svg><use href="#i-cash"/></svg>Pay at the shop</li></ul>
+<div class="row"><button class="big" onclick="login.showModal()">Place an order &rarr;</button><a class="ghost btn big" href="#how">&#9654; How it works</a></div></div>
+<div class="washer" aria-hidden="true"><i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
+<svg viewBox="0 0 300 340"><rect x="20" y="10" width="260" height="320" rx="22" fill="#fff" stroke="#d5e2f5" stroke-width="4"/><rect x="20" y="10" width="260" height="62" rx="22" fill="#eef3fb"/><circle cx="60" cy="42" r="14" fill="#cfdaef"/><rect x="190" y="30" width="70" height="24" rx="5" fill="#0C2154"/>
+<circle cx="150" cy="200" r="98" fill="#cfdaef"/><circle cx="150" cy="200" r="80" fill="#0C2154"/>
+<g class="spin"><circle cx="150" cy="200" r="68" fill="#4f8cf0"/><path d="M150 200 L218 200 A68 68 0 0 0 184 141 Z" fill="#0B4FC4"/><path d="M150 200 L82 200 A68 68 0 0 0 116 259 Z" fill="#0B4FC4"/><circle cx="150" cy="200" r="22" fill="#EAF3FF" opacity=".8"/></g></svg></div></section>
+
+<section id="services"><h2>Our laundry services</h2><div class="grid four">
+<div class="card svc"><span class="ico"><svg><use href="#i-wash"/></svg></span><b>Wash, dry and fold</b><p>Everyday wear, washed and neatly folded.</p></div>
+<div class="card svc"><span class="ico"><svg><use href="#i-iron"/></svg></span><b>Wash, dry and press</b><p>Washed, dried and pressed for a sharp look.</p></div>
+<div class="card svc"><span class="ico"><svg><use href="#i-hanger"/></svg></span><b>Dry cleaning</b><p>Careful cleaning for delicate clothes.</p></div>
+<div class="card svc"><span class="ico"><svg><use href="#i-bed"/></svg></span><b>Comforters and bulky</b><p>Comforters, curtains and bedsheets.</p></div></div></section>
+
+<section id="how"><h2>How it works</h2><div class="steps">
+<div class="card step"><small>Step 1</small><b>Order</b><p>Choose your services and quantity online.</p></div><i>&rarr;</i>
+<div class="card step"><small>Step 2</small><b>Bring</b><p>Drop your laundry at the shop.</p></div><i>&rarr;</i>
+<div class="card step"><small>Step 3</small><b>Track</b><p>Follow each step from washing to ready.</p></div><i>&rarr;</i>
+<div class="card step"><small>Step 4</small><b>Claim and pay</b><p>Pick up your laundry and pay in cash.</p></div></div></section>
+
+<section class="trust"><div><svg><use href="#i-drop"/></svg><b>Hygienic</b><p>Clean, careful handling</p></div><div><svg><use href="#i-clock"/></svg><b>On time</b><p>Know when it is ready</p></div><div><svg><use href="#i-lock"/></svg><b>Safe</b><p>Your clothes, in safe hands</p></div><div><svg><use href="#i-track"/></svg><b>Transparent</b><p>See every status change</p></div></div></section>
+
+<section class="reviews"><h2>What our customers say</h2>
+<!-- Sample reviews: replace with real customer feedback -->
+<div class="car"><button class="ghost arr" id="prev" aria-label="Previous">&#8249;</button>
+<div class="slides" id="slides">
+<blockquote class="card"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Excellent service! Clothes are always fresh and neatly folded.</p><cite>Maria S., Binan</cite></blockquote>
+<blockquote class="card"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>I can see exactly when my laundry is ready. No more guessing.</p><cite>Juan C., Santa Rosa</cite></blockquote>
+<blockquote class="card"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Easy to order, and paying at the shop is convenient.</p><cite>Ana R., Calamba</cite></blockquote></div>
+<button class="ghost arr" id="next" aria-label="Next">&#8250;</button></div><div class="dots" id="dots"></div></section>
+</main>
+<footer id="contact"><div class="fgrid"><div><b class="flogo">LaundryTrack</b><p>Laundry service with online ordering and live order tracking.</p></div>
+<div><b>Quick links</b><a href="#home">Home</a><a href="#services">Services</a><a href="#how">How it works</a></div>
+<div><b>Our services</b><a href="#services">Wash, dry and fold</a><a href="#services">Wash, dry and press</a><a href="#services">Dry cleaning</a><a href="#services">Comforters and bulky</a></div>
+<div><b>Contact us</b><p>[Shop address: replace with the real address]<br>[Phone number]<br>[Opening hours]</p></div></div>
+<p class="copy">&copy; 2026 LaundryTrack. All rights reserved.</p></footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<symbol id="i-wash" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M8 6h3"/></symbol>
+<symbol id="i-iron" viewBox="0 0 24 24"><path d="M3 18h18c0-5-3-9-8-9H8a5 5 0 0 0-5 5z"/><path d="M8 13h6"/></symbol>
+<symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 7a2 2 0 1 0-2-2M12 7v2l9 6a1 1 0 0 1-.6 1.8H3.6A1 1 0 0 1 3 15l9-6"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-track" viewBox="0 0 24 24"><path d="M4 12h4l3-6 4 12 3-6h2"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol></svg>
+
+<div id="app" hidden><aside id="side"></aside><section id="page"></section></div>
+
+<dialog id="login"><form id="lf"><h3>Log in</h3>
+<input type="text" id="lu" placeholder="Email or username" autocomplete="username" required>
+<input type="password" id="lp" placeholder="Password" autocomplete="current-password" required>
+<label class="chk"><input type="checkbox" onchange="lp.type=this.checked?'text':'password'"> Show password</label>
+<p class="err" id="lerr" role="alert"></p>
+<button>Log in</button>
+<button type="button" class="link" onclick="login.close();register.showModal()">No account? Register</button>
+<button type="button" class="link" onclick="login.close()">Close</button></form></dialog>
+
+<dialog id="register"><form id="rf"><h3>Register</h3>
+<input id="rn" placeholder="Full name" autocomplete="name" required>
+<input id="rm" placeholder="Mobile (09XXXXXXXXX)" pattern="09[0-9]{9}" title="11 digits starting with 09" required>
+<input id="ra" placeholder="Address" autocomplete="street-address" required>
+<input type="email" id="re" placeholder="Email" autocomplete="email" required>
+<input type="password" id="pw1" placeholder="Password" minlength="8" autocomplete="new-password" required>
+<input type="password" id="pw2" placeholder="Confirm password" autocomplete="new-password" required>
+<p class="err" id="rerr" role="alert"></p>
+<button>Create account</button>
+<button type="button" class="link" onclick="register.close();login.showModal()">Have an account? Log in</button>
+<button type="button" class="link" onclick="register.close()">Close</button></form></dialog>
+
+<dialog id="dlg"></dialog>
+
+<script src="js/core.js"></script>
+<script src="js/customers.js"></script>
+<script src="js/services.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/status.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+lf.onsubmit = e => { e.preventDefault();
+ const id = lu.value.trim().toLowerCase();
+ const u = db.users.find(x => x.email.toLowerCase()===id && x.password===lp.value);
+ if (!u) { lerr.textContent = 'Wrong email or password. Try again.'; return; }
+ lerr.textContent = ''; lf.reset(); enter(u); };
+rf.onsubmit = e => { e.preventDefault();
+ const email = re.value.trim().toLowerCase(), name = rn.value.trim();
+ if (db.users.some(x => x.email.toLowerCase()===email)) { rerr.textContent = 'That email is already registered. Please log in.'; return; }
+ const old = db.customers.find(c => c.active && c.name.toLowerCase()===name.toLowerCase());
+ if (old && old.mobile!==rm.value) { rerr.textContent = 'A customer with this name already exists. Use the mobile number the shop has on file.'; return; }
+ if (!old) db.customers.push({name, mobile:rm.value, address:ra.value.trim(), active:true});
+ const u = {email, password:pw1.value, role:'customer', name: old ? old.name : name};
+ db.users.push(u); save(); rerr.textContent = ''; rf.reset(); enter(u); };
+try { const u = db.users.find(x => x.email===localStorage.getItem(SKEY)); if (u) enter(u); } catch(e) {}
+</script>
+<script>
+pw2.oninput = pw1.oninput = () =>
+ pw2.setCustomValidity(pw1.value === pw2.value ? '' : 'Passwords do not match');
+</script>
+<script>
+// one-screen panels (no page scrolling)
+const P=['home','services','how','contact'];
+function panel(id){ if(!P.includes(id)) return;
+ document.body.dataset.panel=id; document.body.classList.remove('menu');
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
+ document.querySelector('#site main').scrollTop=0;
+ try{history.replaceState(null,'','#'+id)}catch(e){} }
+document.getElementById('site').addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]'); if(a&&P.includes(a.hash.slice(1))){e.preventDefault();panel(a.hash.slice(1));} });
+panel(P.includes(location.hash.slice(1))?location.hash.slice(1):'home');
+let cur=0,timer;const sl=slides.children,N=sl.length;
+dots.innerHTML=[...sl].map((_,i)=>`<button aria-label="Review ${i+1}"></button>`).join('');
+const show1=i=>{cur=(i+N)%N;slides.style.transform=`translateX(-${cur*100}%)`;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur))};
+const auto=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>show1(cur+1),5000)};
+prev.onclick=()=>{show1(cur-1);auto()};next.onclick=()=>{show1(cur+1);auto()};
+[...dots.children].forEach((d,k)=>d.onclick=()=>{show1(k);auto()});
+show1(0);auto();
+</script>
+</body></html>
