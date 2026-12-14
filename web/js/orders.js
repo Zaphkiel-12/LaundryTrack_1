@@ -2,12 +2,12 @@ views.Orders=()=>top('addOrder','Create order')+table(['Order','Customer','Servi
  myOrders().filter(o=>match(o.no,o.customer,o.service,o.status)).map(o=>[o.no,esc(o.customer),esc(o.service),o.qty,peso(o.total),tag(o.status),
  btn('Track','history','orders',o)+(o.status==='RECEIVED'?btn('Edit','editOrder','orders',o)+btn('Cancel','cancel','orders',o):'')]));
 
-// ---- Part 4 code ----
+// ---- Part 4 code (now calls the API) ----
 const itemsOf = o => o.items || [{name:o.service, qty:o.qty, price:o.total/o.qty}];
 const sum = list => list.reduce((t,i)=>t+i.qty*i.price, 0);
 Object.assign(act, {
  async addOrder(){
- const list = db.services.filter(s=>s.active), items = [];
+ const list = db.services.filter(s=>s.active!==false), items = [];
  let customer = me;
  do {
  const fields = {};
@@ -22,9 +22,7 @@ Object.assign(act, {
  items.push({name:s.name, qty, price:s.price});
  } while (confirm('Add another service?'));
  if (!confirm(`Estimated total: \u20b1${sum(items)}. Place order?`)) return;
- db.orders.push({no:'LT-2026-'+String(db.orders.length+1).padStart(5,'0'), customer, items,
- service:items.map(i=>i.name).join(', '), qty:items.reduce((t,i)=>t+i.qty,0), total:sum(items),
- status:'RECEIVED', pay:'UNPAID', history:[]});
+ await api('POST','orders',{customer, items:items.map(i=>({name:i.name, qty:i.qty}))});
  },
  async editOrder(o){
  const items = itemsOf(o).map(i=>({...i}));
@@ -34,12 +32,11 @@ Object.assign(act, {
  if (!(Number(v[i.name])>0)) return alert('Enter a quantity above 0.');
  i.qty = Number(v[i.name]);
  }
- Object.assign(o, {items, qty:items.reduce((t,i)=>t+i.qty,0), total:sum(items)});
+ await api('PUT','orders/'+o.id,{items:items.map(i=>({name:i.name, qty:i.qty}))});
  },
  async cancel(o){
  const v = await form('Cancel '+o.no, {Reason:''});
  if (!v) return;
- o.status = 'CANCELLED';
- o.history.push(`CANCELLED, ${now()}: ${v.Reason}`);
+ await api('POST','orders/'+o.id+'/cancel',{reason:v.Reason});
  }
 });

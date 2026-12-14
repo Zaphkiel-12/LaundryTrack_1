@@ -95,20 +95,15 @@
 <script src="js/inventory.js"></script>
 <script src="js/dashboard.js"></script>
 <script>
-lf.onsubmit = e => { e.preventDefault();
- const id = lu.value.trim().toLowerCase();
- const u = db.users.find(x => x.email.toLowerCase()===id && x.password===lp.value);
- if (!u) { lerr.textContent = 'Wrong email or password. Try again.'; return; }
- lerr.textContent = ''; lf.reset(); enter(u); };
-rf.onsubmit = e => { e.preventDefault();
- const email = re.value.trim().toLowerCase(), name = rn.value.trim();
- if (db.users.some(x => x.email.toLowerCase()===email)) { rerr.textContent = 'That email is already registered. Please log in.'; return; }
- const old = db.customers.find(c => c.active && c.name.toLowerCase()===name.toLowerCase());
- if (old && old.mobile!==rm.value) { rerr.textContent = 'A customer with this name already exists. Use the mobile number the shop has on file.'; return; }
- if (!old) db.customers.push({name, mobile:rm.value, address:ra.value.trim(), active:true});
- const u = {email, password:pw1.value, role:'customer', name: old ? old.name : name};
- db.users.push(u); save(); rerr.textContent = ''; rf.reset(); enter(u); };
-try { const u = db.users.find(x => x.email===localStorage.getItem(SKEY)); if (u) enter(u); } catch(e) {}
+lf.onsubmit = async e => { e.preventDefault();
+ try { const u = await api('POST','login',{email:lu.value.trim(), password:lp.value});
+  lerr.textContent=''; lf.reset(); await enter(u);
+ } catch(err) { lerr.textContent = err.message; } };
+rf.onsubmit = async e => { e.preventDefault();
+ try { const u = await api('POST','register',{name:rn.value.trim(), mobile:rm.value, address:ra.value.trim(), email:re.value.trim(), password:pw1.value});
+  rerr.textContent=''; rf.reset(); await enter(u);
+ } catch(err) { rerr.textContent = err.message; } };
+api('GET','me').then(enter).catch(()=>{});   // stay logged in after a refresh
 </script>
 <script>
 pw2.oninput = pw1.oninput = () =>

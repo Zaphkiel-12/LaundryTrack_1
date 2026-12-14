@@ -2,20 +2,20 @@ views.Inventory=()=>top('addItem','Add item')+table(['Item','Stock','Unit','Leve
  db.inventory.filter(i=>match(i.item,i.unit)).map(i=>[esc(i.item),i.stock,esc(i.unit),i.stock<=i.reorder?'<b class="LOW">LOW</b>':'Good',
  btn('Update stock','stock','inventory',i)+btn('Record usage','use','inventory',i)]));
 
-// ---- Part 7 code ----
+// ---- Part 7 code (now calls the API) ----
 const whole = v => v!=='' && Number.isInteger(Number(v)) && Number(v)>=0;
 Object.assign(act, {
  async addItem(){
  const v = await form('Add item', {Item:'', Unit:'', Quantity:'', Reorder:''});
  if (!v) return;
  if (!whole(v.Quantity) || !whole(v.Reorder)) return alert('Use whole numbers, 0 or more.');
- db.inventory.push({item:v.Item, unit:v.Unit, stock:Number(v.Quantity), reorder:Number(v.Reorder)});
+ await api('POST','inventory',{item:v.Item, unit:v.Unit, quantity:Number(v.Quantity), reorder:Number(v.Reorder)});
  },
  async stock(i){
  const v = await form('Update stock', {Quantity:i.stock});
  if (!v) return;
  if (!whole(v.Quantity)) return alert('Use whole numbers, 0 or more.');
- i.stock = Number(v.Quantity);
+ await api('PUT','inventory/'+i.id+'/stock',{quantity:Number(v.Quantity)});
  },
  async use(i){
  const v = await form('Record usage', {Quantity:'', Date:new Date().toLocaleDateString()});
@@ -23,7 +23,6 @@ Object.assign(act, {
  const n = Number(v.Quantity);
  if (!whole(v.Quantity) || n===0) return alert('Enter a quantity above 0.');
  if (n>i.stock) return alert('Not enough stock.');
- i.stock -= n;
- (i.used ||= []).push({qty:n, date:v.Date});
+ await api('POST','inventory/'+i.id+'/use',{quantity:n, date:v.Date});
  }
 });
