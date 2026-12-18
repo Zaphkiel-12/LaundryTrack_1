@@ -4,6 +4,7 @@ import java.awt.CardLayout;
 import java.awt.Dimension;
 import javax.swing.JFrame;
 import laundrytrack.Model.User;
+import laundrytrack.api.ApiClient;
 
 public class AppFrame extends JFrame {
     private final CardLayout cards = new CardLayout();
@@ -18,6 +19,7 @@ public class AppFrame extends JFrame {
         setLocationRelativeTo(null);
         root.add(new SitePanel(this, this::showApp), "site");
         setContentPane(root);
+        Api.onSessionEnd = this::showSite;
     }
 
     void showApp(User u) {
@@ -27,5 +29,9 @@ public class AppFrame extends JFrame {
         cards.show(root, "app");
     }
 
-    void showSite() { cards.show(root, "site"); }
+    void showSite() {
+        ApiClient.logout();
+        cards.show(root, "site");
+        if (app != null) { root.remove(app); app = null; }
+    }
 }

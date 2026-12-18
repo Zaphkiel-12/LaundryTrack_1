@@ -13,6 +13,11 @@ import laundrytrack.Css.Style;
 public final class Ui {
     private Ui() {}
 
+    /** Segoe UI has no check marks, stars or triangles, so text with those uses Segoe UI Symbol. */
+    static Font fit(Font f, String text) {
+        return text == null || f.canDisplayUpTo(text) < 0 ? f : new Font("Segoe UI Symbol", f.getStyle(), f.getSize());
+    }
+
     static void box(Graphics g, int w, int h, Style s) {
         if (s.bg == null && s.borderW == 0) return;
         Graphics2D g2 = (Graphics2D) g.create();
@@ -49,7 +54,7 @@ public final class Ui {
             });
         }
         public void setCss(String... c) { cls = c; apply(); repaint(); }
-        void apply() { Style s = Css.of(hover ? "hover" : "", cls); setForeground(s.fg); setFont(s.font()); setBorder(s.padding()); }
+        void apply() { Style s = Css.of(hover ? "hover" : "", cls); setForeground(s.fg); setFont(fit(s.font(), getText())); setBorder(s.padding()); }
         @Override protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g; g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             box(g, getWidth(), getHeight(), Css.of(hover ? "hover" : "", cls)); super.paintComponent(g);
@@ -97,7 +102,21 @@ public final class Ui {
 
     public static JLabel label(String text, String... cls) {
         JLabel l = new JLabel(text); Style s = Css.of("", cls);
-        l.setForeground(s.fg); l.setFont(s.font()); l.setBorder(s.padding()); return l;
+        l.setForeground(s.fg); l.setFont(fit(s.font(), text)); l.setBorder(s.padding()); return l;
+    }
+    /** A status shown as a colored label (SRS 7.1). */
+    public static JLabel pill(String status) {
+        JLabel l = new JLabel(status) {
+            @Override protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g; g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                FontMetrics fm = g.getFontMetrics(getFont()); int h = fm.getHeight() + 6, left = getInsets().left - 10;
+                Graphics at = g.create(left, (getHeight() - h) / 2, fm.stringWidth(getText()) + 20, h);
+                box(at, fm.stringWidth(getText()) + 20, h, Css.of("", "pill", statusClass(getText()))); at.dispose();
+                super.paintComponent(g);
+            }
+        };
+        Style s = Css.of("", "pill", statusClass(status));
+        l.setForeground(s.fg); l.setFont(s.font()); l.setBorder(BorderFactory.createEmptyBorder(3, 10, 3, 10)); return l;
     }
     
     public static JTextArea text(String text, String... cls) {
@@ -116,8 +135,11 @@ public final class Ui {
         CssPanel body = panel(new BorderLayout(0, 12), "card"); body.setOpaque(true); body.setBackground(Color.WHITE);
         body.add(label(title, "h2"), BorderLayout.NORTH);
         JPanel list = clear(new GridLayout(0, 1, 0, 4));
-        for (String l : lines) list.add(label(l, "text"));
-        body.add(list, BorderLayout.CENTER);
+        for (String l : lines) list.add(label(l, "chip"));
+        list.setBorder(new EmptyBorder(0, 0, 0, 16));
+        JScrollPane sp = new JScrollPane(list); sp.setBorder(null); sp.getViewport().setBackground(Color.WHITE); sp.getVerticalScrollBar().setUnitIncrement(16);
+        Dimension size = list.getPreferredSize(); sp.setPreferredSize(new Dimension(Math.min(size.width + 24, 900), Math.min(size.height + 4, 460)));
+        body.add(sp, BorderLayout.CENTER);
         CssButton close = button("Close", "btn"); close.addActionListener(e -> d.dispose());
         JPanel south = clear(new FlowLayout(FlowLayout.RIGHT, 0, 0)); south.add(close); body.add(south, BorderLayout.SOUTH);
         d.setContentPane(body); d.getRootPane().setDefaultButton(close); d.pack();
@@ -136,12 +158,13 @@ public final class Ui {
         DefaultTableCellRenderer base = new DefaultTableCellRenderer() {
             @Override public Component getTableCellRendererComponent(JTable tb, Object v, boolean s, boolean f, int r, int c) {
                 super.getTableCellRendererComponent(tb, v, false, false, r, c);
-                String text = String.valueOf(v);
-                setOpaque(true); setBorder(td.padding()); setFont(td.font());
-                setBackground(s ? sel.bg : (r % 2 == 0 ? td.bg : alt.bg));
-                Style color = Css.of("", statusClass(text));
-                setForeground(statusClass(text).equals("td") ? td.fg : color.fg);
-                setFont(statusClass(text).equals("td") ? td.font() : color.font());
+                String text = String.valueOf(v); Color back = s ? sel.bg : (r % 2 == 0 ? td.bg : alt.bg);
+                if (statusClass(text) != null) {
+                    JLabel p = pill(text); p.setBorder(BorderFactory.createEmptyBorder(0, td.pl + 10, 0, 10));
+                    JPanel cell = new JPanel(new BorderLayout()); cell.setBackground(back); cell.add(p); return cell;
+                }
+                setOpaque(true); setBorder(td.padding()); setFont(td.font()); setBackground(back); setForeground(td.fg);
+                setToolTipText(text);
                 return this;
             }
         };
@@ -164,12 +187,15 @@ public final class Ui {
         Style edge = Css.of("", "tbl-edge"); sp.setBorder(BorderFactory.createLineBorder(edge.border));
         return sp;
     }
+    /** The color of each status in SRS 7.1, or null when the text is not a status. */
     static String statusClass(String s) {
-        switch (s) {
-            case "CANCELLED": case "UNPAID": case "LOW": return "bad";
-            case "COMPLETED": case "READY": case "PAID": case "Good": return "good";
-            case "RECEIVED": case "WASHING": case "DRYING": case "FOLDING": return "info";
-            default: return "td";
-        }
+        return switch (s) {
+            case "Received", "Washing" -> "st-blue";
+            case "Drying" -> "st-yellow";
+            case "Folding" -> "st-purple";
+            case "Ready for Pickup", "Completed", "Paid", "Good", "Active" -> "st-green";
+            case "Cancelled", "Unpaid", "Receipt voided", "Low Stock", "Inactive" -> "st-red";
+            default -> null;
+        };
     }
 }

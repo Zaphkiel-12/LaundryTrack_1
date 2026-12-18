@@ -4,6 +4,8 @@
  */
 package Admin;
 
+import javax.swing.*;
+import Customer.*;
 
 /**
  *
@@ -261,7 +263,39 @@ public class SignUpPage extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField5ActionPerformed
 
     private void btn_signupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_signupActionPerformed
-        // TODO add your handling code here:
+        String name = jTextField5.getText().trim();
+        String email = jTextField6.getText().trim();
+        String password = new String(jPasswordField5.getPassword());
+        String confirm = new String(jPasswordField6.getPassword());
+
+        if (name.isEmpty() || email.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter your username and email.", "Sign Up", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (!password.equals(confirm)) {
+            JOptionPane.showMessageDialog(this, "Passwords do not match.", "Sign Up", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        javax.swing.JCheckBox consent = new javax.swing.JCheckBox(
+            "I agree to the collection and use of my account and laundry information.");
+        consent.setOpaque(false);
+        Object[] content = {consent};
+        int choice = JOptionPane.showConfirmDialog(this, content, "Data Privacy Consent",
+            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (choice != JOptionPane.OK_OPTION || !consent.isSelected()) {
+            JOptionPane.showMessageDialog(this, "Consent is required to create an account.", "Sign Up",
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            laundrytrack.Model.User user = laundrytrack.Api.register(name, "", "", email, password, true);
+            new Customer_Dashboard().setVisible(true);
+            dispose();
+        } catch (laundrytrack.AppException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Sign Up Failed", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btn_signupActionPerformed
 
     private void jTextField6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField6ActionPerformed

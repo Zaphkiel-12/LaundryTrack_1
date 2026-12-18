@@ -68,7 +68,7 @@ public class LoginPage extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(57, 79, 94));
-        jLabel1.setText("Email");
+        jLabel1.setText("Username / Email");
 
         jLabel2.setFont(new java.awt.Font("Segoe Print", 1, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(57, 79, 94));
@@ -228,7 +228,7 @@ public class LoginPage extends javax.swing.JFrame {
             "OptionPane.inputFont",
             new java.awt.Font("Segoe Print", java.awt.Font.PLAIN, 14)
         );
-            javax.swing.JOptionPane.showMessageDialog(this, "Pukinangina saka mo na pindutin pagod na ako baccla");
+            javax.swing.JOptionPane.showMessageDialog(this, "Please ask the shop admin to reset your password.");
     }//GEN-LAST:event_btn_forgotActionPerformed
 
     private void btn_signUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_signUpActionPerformed
@@ -236,28 +236,22 @@ public class LoginPage extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btn_signUpActionPerformed
     private void loginAccount() {
-
-        String username = txt_email.getText();
+        String email = txt_email.getText().trim();
         String password = new String(txt_password.getPassword());
-
-        if (username.equals("admin") &&
-            password.equals("admin123")) {
-            
-            new Dashboard().setVisible(true);
+        if (email.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter your email.", "Login Failed", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        try {
+            laundrytrack.Model.User user = laundrytrack.Api.login(email, password);
+            if (user.admin()) {
+                new Dashboard().setVisible(true);
+            } else {
+                new Customer_Dashboard().setVisible(true);
+            }
             dispose();
-
-        } else if (username.equals("customer") &&
-                   password.equals("customer123")) {
-
-            new Customer_Dashboard().setVisible(true);
-            dispose();
-
-        } else {
-
-            JOptionPane.showMessageDialog(this,
-                "Invalid username or password!",
-                "Login Failed",
-                JOptionPane.ERROR_MESSAGE);
+        } catch (laundrytrack.AppException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Login Failed", JOptionPane.ERROR_MESSAGE);
         }
     }
     /**
